@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Full Layout</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Arial,sans-serif; background:#121212; color:white; overflow-x:hidden;}
+img { max-width:100%; height:auto; }
+
+/* ✅ WIDER CENTER */
+.container {
+  max-width:1250px;  /* NOT too small */
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* NAVBAR */
+.navbar-bg { background:#0b1a2a; }
+.navbar {
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  padding:12px 0;
+}
+.logo { display:flex; align-items:center; gap:8px; }
+.logo img { width:30px; }
+.logo-text { font-weight:bold; font-size:17px; }
+
+.menu { display:flex; gap:25px; align-items:center; }
+.menu a {
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  position:relative;
+}
+.menu a::after {
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0;
+  height:2px;
+  background:white;
+  transition:0.3s;
+}
+.menu a:hover::after { width:100%; }
+
+.btn-blue { background:#007bff; padding:8px 18px; border-radius:4px; }
+.btn-grey { background:#555; padding:8px 18px; border-radius:4px; }
+
+/* HAMBURGER */
+.hamburger { display:none; flex-direction:column; cursor:pointer; }
+.hamburger div { width:25px; height:3px; background:white; margin:4px 0; }
+
+/* HERO */
+.hero { background:#1A2138; padding:50px 0; }
+.hero-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.hero-content { flex:1; }
+.hero-content h1 { font-size:36px; margin-bottom:15px; }
+.hero-content p { font-size:16px; color:#ccc; margin-bottom:20px; }
+.hero-buttons { display:flex; gap:15px; }
+
+.hero-image { flex:1; text-align:right; }
+.hero-image img {
+  max-width:600px;
+  width:100%;
+}
+
+/* FEATURES */
+.features { background:#1f2f44; padding:50px 0; }
+.features-inner {
+  display:flex;
+  gap:25px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.feature-item { flex:1 1 250px; text-align:center; }
+.feature-item img { width:65px; height:65px; border-radius:50%; }
+.feature-item h4 { font-size:18px; margin:10px 0; }
+.feature-item p { font-size:14px; color:#ccc; }
+
+/* SERVICES */
+.services-section { background:#1f2f44; padding:30px 0; }
+.services-inner {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.services-inner hr {
+  flex:1;
+  border:1px solid #666;
+}
+.services-inner h6 {
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* BOXES */
+.boxes-section { background:#1f2f44; padding:30px 0; }
+.boxes-inner { display:flex; flex-wrap:wrap; gap:20px; }
+.box {
+  flex:1 1 250px;
+  background:#2f455f;
+  padding:20px;
+  border-radius:6px;
+}
+.box-header { display:flex; align-items:center; gap:10px; }
+.box-header img { width:35px; height:35px; }
+.box-header h6 { font-size:17px; }
+.box p { font-size:14px; color:#ddd; }
+
+/* WHY */
+.why-choose-us { background:#1f2f44; padding:25px 0; }
+.why-inner {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.why-inner hr {
+  flex:1;
+  border:1px solid #666;
+}
+.why-inner h5 {
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* EXPERIENCE */
+.experience-section { background:#020f1f; padding:30px 0; }
+.experience-card {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  background:#2b3e55;
+  padding:25px;
+  border-radius:8px;
+}
+.experience-item { flex:1 1 250px; }
+.experience-item-header { display:flex; gap:8px; align-items:center; }
+.experience-item-header img { width:30px; }
+.experience-item-header h6 { font-size:18px; }
+.experience-item p { font-size:14px; color:#ddd; }
+
+/* TESTIMONIAL */
+.testimonials-section { background:#020f1f; padding:30px 0; }
+.testimonial-header {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+.testimonial-header hr {
+  flex:1;
+  border:1px solid #666;
+}
+.testimonial-header h5 {
+  font-size:22px;
+}
+.testimonial-box {
+  background:#2f4257;
+  padding:20px;
+  border-radius:8px;
+}
+.testimonial-content-box {
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+.testimonial-content-box img {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+}
+.testimonial-content-box p {
+  font-size:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hamburger { display:flex; }
+
+  .menu {
+    display:none;
+    flex-direction:column;
+    width:100%;
+    background:#0b1a2a;
+    position:absolute;
+    top:60px;
+    left:0;
+  }
+  .menu.show { display:flex; }
+
+  .menu a { padding:10px; text-align:center; }
+
+  .hero-inner { flex-direction:column; text-align:center; }
+  .hero-image { text-align:center; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar-bg">
+  <div class="container navbar">
+    <div class="logo">
+      <img src="Images/download.png">
+      <span class="logo-text">Company Logo</span>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+
+    <div class="menu" id="menu">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+      <a href="#" class="btn-blue">Get Started</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1>Build Your Digital<br>Success with Us</h1>
+      <p>Professional web solutions to elevate your business presence online.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-blue">Get Started</a>
+        <a href="#" class="btn-grey">View Profile</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="Images/design.png">
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="container features-inner">
+    <div class="feature-item">
+      <img src="Images/creative.jpg">
+      <h4>Creative Designs</h4>
+      <p>Professional and creative design solutions to attract customers.</p>
+    </div>
+    <div class="feature-item">
+      <img src="Images/mobile.jpg">
+      <h4>Mobile Friendly</h4>
+      <p>Responsive design ensuring experience on all devices.</p>
+    </div>
+    <div class="feature-item">
+      <img src="Images/seo.jpg">
+      <h4>SEO & Marketing</h4>
+      <p>Optimized solutions for better visibility and growth online.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="services-section">
+  <div class="container services-inner">
+    <hr><h6>Our Services</h6><hr>
+  </div>
+</div>
+
+<!-- BOXES -->
+<div class="boxes-section">
+  <div class="container boxes-inner">
+    <div class="box">
+      <div class="box-header"><img src="Images/web.jpg"><h6>Website Development</h6></div>
+      <p>Creating, building, and maintaining modern websites.</p>
+    </div>
+    <div class="box">
+      <div class="box-header"><img src="Images/ecommerce.jpeg"><h6>E-commerce Solutions</h6></div>
+      <p>End-to-end solutions for online selling and commerce.</p>
+    </div>
+    <div class="box">
+      <div class="box-header"><img src="Images/ui.jpg"><h6>UI/UX Design</h6></div>
+      <p>Designing visually appealing and user-friendly interfaces.</p>
+    </div>
+    <div class="box">
+      <div class="box-header"><img src="Images/brand.jpg"><h6>Brand Strategy</h6></div>
+      <p>Planning and developing a strong brand identity.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div class="why-choose-us">
+  <div class="container why-inner">
+    <hr><h5>Why Choose Us?</h5><hr>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="experience-section">
+  <div class="container">
+    <div class="experience-card">
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/experience.jpg"><h6>Experienced Team</h6>
+        </div>
+        <p>Experts with skills and experience to deliver best results.</p>
+      </div>
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/proven.jpg"><h6>Proven Results</h6>
+        </div>
+        <p>Consistent performance with measurable outcomes.</p>
+      </div>
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/customer.jpg"><h6>24/7 Support</h6>
+        </div>
+        <p>Reliable support anytime customers need it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="testimonials-section">
+  <div class="container">
+    <div class="testimonial-header">
+      <hr><h5>Client Testimonials</h5><hr>
+    </div>
+    <div class="testimonial-box">
+      <div class="testimonial-content-box">
+        <img src="Images/Exception.png">
+        <p>"Exceptional service and results, highly recommend." — JOHN N.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const menu = document.getElementById("menu");
+
+hamburger.addEventListener("click", () => {
+  menu.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

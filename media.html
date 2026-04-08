@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Full Layout</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Arial,sans-serif; background:#121212; color:white; }
+
+/* NAVBAR */
+.navbar {
+  display:flex; align-items:center; justify-content:space-between; padding:15px 5%; background:#0b1a2a;
+  flex-wrap:wrap;
+}
+.logo { display:flex; align-items:center; gap:8px; }
+.logo img { width:30px; height:30px; }
+.logo-text { font-weight:bold; font-size:16px; }
+.menu { display:flex; gap:30px; justify-content:center; flex:1; flex-wrap:wrap; }
+.menu a { color:white; text-decoration:none; font-size:15px; position:relative; padding:5px 0; }
+.menu a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:white; transition:0.3s; }
+.menu a:hover::after { width:100%; }
+.btn-blue { background:#007bff; color:white; padding:8px 18px; border-radius:4px; text-decoration:none; font-size:14px; }
+
+/* HERO SECTION */
+.hero { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:50px 5%; gap:20px; background:linear-gradient(to right,#0b1a2a,#142c4c); }
+.hero-content { flex:1 1 300px; min-width:280px; }
+.hero-content h1 { font-size:32px; margin-bottom:15px; line-height:1.2; }
+.hero-content p { font-size:16px; margin-bottom:20px; color:#ccc; }
+.hero-buttons { display:flex; gap:15px; flex-wrap:wrap; }
+.btn-grey { background:#555; color:white; padding:8px 18px; border-radius:4px; text-decoration:none; font-size:14px; }
+.hero-image { flex:1 1 300px; text-align:center; }
+.hero-image img { width:100%; max-width:500px; border-radius:6px; height:auto; }
+
+/* FEATURES */
+.features { display:flex; flex-wrap:wrap; justify-content:space-around; gap:20px; padding:40px 5%; background:#1f2f44; }
+.feature-item { flex:1 1 220px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; }
+.feature-item img { width:60px; height:60px; object-fit:cover; border-radius:50%; }
+.feature-item h4 { font-size:16px; margin:0; }
+.feature-item p { font-size:13px; color:#ccc; line-height:1.4; }
+.after-features-border {
+  width: 100%;
+  height: 3px;           /* thickness of the line */
+  background: #202020;      /* color similar to navbar border */
+  margin: 0 auto;  
+  box-shadow: 0 -2px 4px rgba(0,0,0,0.5);
+}
+
+/* SERVICES */
+.services-section { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; padding:20px 5%; background:#1f2f44; }
+.services-section hr { flex:1; height:1px; background:#aaa; border:none; }
+.services-section h6 { margin:0 10px; font-size:18px; color:white; text-align:center; }
+
+/* 4 BOXES */
+.boxes-section { display:flex; flex-wrap:wrap; gap:15px; justify-content:space-between; padding:20px 5%; background:#1f2f44; }
+.box { flex:1 1 220px; max-width:280px; background:#2f455f; border-radius:6px; padding:20px; color:white; }
+.box-header { display:flex; align-items:center; gap:10px; }
+.box-header img { width:40px; height:40px; border-radius:4px; object-fit:cover; }
+.box-header h6 { margin:0; font-size:16px; }
+.box hr { margin:10px 0; border:none; height:1px; background:#888; }
+.box p { font-size:13px; line-height:1.4; }
+
+/* WHY CHOOSE US */
+.why-choose-us { display:flex; align-items:center; justify-content:center; gap:10px; padding:7px 5%; background:#1f2f44; flex-wrap:wrap; }
+.why-choose-us hr { flex:1; height:1px; border:none; }
+.why-choose-us hr.left { background:linear-gradient(to right, grey, white); }
+.why-choose-us hr.right { background:linear-gradient(to right, white, grey); }
+.why-choose-us h5 { margin:0 15px; font-size:20px; text-align:center; }
+
+/* EXPERIENCE */
+.experience-section { background:#243447; padding:25px 5%; display:flex; justify-content:center; }
+.experience-box { display:flex; gap:15px; flex-wrap:wrap; max-width:1350px; width:100%; }
+.experience-card { display:flex; gap:15px; flex-wrap:wrap; width:100%; background:#2b3e55; padding:20px; border-radius:8px; justify-content:space-between; }
+.experience-item { flex:1 1 250px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; background:#2b3e55; padding:10px; border-radius:6px; }
+.experience-item-header { display:flex; align-items:center; gap:5px; justify-content:center; }
+.experience-item-header img { width:30px; height:30px; object-fit:cover; }
+.experience-item-header h6 { font-size:16px; font-weight:bold; color:white; margin:0; }
+.experience-item p { font-size:13px; color:white; line-height:1.4; margin:5px 0 0 8px; text-align:left; }
+
+/* TESTIMONIALS */
+.testimonials-section { background:#243447; padding:15px 5%; display:flex; flex-direction:column; align-items:center; gap:15px; }
+.testimonials-title { display:flex; align-items:center; width:100%; gap:5px; flex-wrap:wrap; margin-bottom:20px; }
+.testimonials-title hr { flex:1; height:1px; border:none; }
+.testimonials-title hr.left { background:linear-gradient(to right, grey, white);width: 70%;  }
+.testimonials-title hr.right { background:linear-gradient(to right, white, grey); width: 70%; }
+.testimonials-title h6 { flex:1 1 auto; text-align:center; color:white; font-size:18px; margin:0; }
+.testimonial-box { width:100%; max-width:1100px; background:#2b3e55; padding:15px; border-radius:8px; text-align:center; font-style:italic; overflow:hidden; }
+.testimonial-inner { display:flex; flex-wrap:wrap; gap:15px; align-items:center; }
+.testimonial-inner img { width:60px; height:60px; border-radius:50%; object-fit:cover; flex:0 0 auto; }
+.testimonial-inner p { flex:1 1 auto; word-wrap:break-word; margin:0; }
+
+/* RESPONSIVE */
+@media(max-width:992px){ .hero { flex-wrap:wrap; } .hero-content,.hero-image{flex:1 1 100%;} .feature-item,.box,.experience-item{flex:1 1 45%;} }
+@media(max-width:480px){ .hero-content h1{font-size:22px;} .hero-content p{font-size:13px;} .feature-item h4,.box-header h6,.experience-item-header h6{font-size:14px;} .feature-item p,.box p,.experience-item p{font-size:12px;} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">
+    <img src="Images/download.png" alt="Logo">
+    <span class="logo-text">Company Logo</span>
+  </div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Portfolio</a>
+    <a href="#">Contact</a>
+  </div>
+  <a href="#" class="btn-blue">Get Started</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Build Your Digital Success with Us</h1>
+    <p>Professional web solutions to elevate your business presence online.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-blue">Get Started</a>
+      <a href="#" class="btn-grey">View Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="Images/digital .jpg" alt="Digital Illustration">
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-item">
+    <img src="Images/creative.jpg" alt="Creative Designs">
+    <h4>Creative Designs</h4>
+    <p>Professional and creative design<br>solutions to attract customers.</p>
+  </div>
+  <div class="feature-item">
+    <img src="Images/mobile.jpg" alt="Mobile Friendly">
+    <h4>Mobile Friendly</h4>
+    <p>Responsive design ensuring seamless<br> experience on all devices.</p>
+  </div>
+  <div class="feature-item">
+    <img src="Images/seo.jpg" alt="SEO & Marketing">
+    <h4>SEO & Marketing</h4>
+    <p>Optimized solutions for better<br>visibility and growth online.</p>
+  </div>
+</div>
+<div class="after-features-border"></div>
+<!-- SERVICES -->
+<div class="services-section">
+  <hr>
+  <h6>Our Services</h6>
+  <hr>
+</div>
+
+<!-- 4 BOXES -->
+<div class="boxes-section">
+  <div class="box">
+    <div class="box-header"><img src="Images/web.jpg" alt=""><h6>Website Development</h6></div><hr>
+    <p>Creating, building, and maintaining modern websites.</p>
+  </div>
+  <div class="box">
+    <div class="box-header"><img src="Images/ecommerce.jpeg" alt=""><h6>E-commerce Solutions</h6></div><hr>
+    <p>End-to-end solutions for online selling and commerce.</p>
+  </div>
+  <div class="box">
+    <div class="box-header"><img src="Images/ui.jpg" alt=""><h6>UI/UX Design</h6></div><hr>
+    <p>Designing visually appealing and user-friendly digital interfaces.</p>
+  </div>
+  <div class="box">
+    <div class="box-header"><img src="Images/brand.jpg" alt=""><h6>Brand Strategy</h6></div><hr>
+    <p>Planning and developing a strong brand identity.</p>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="why-choose-us">
+  <hr class="left"><h5>Why Choose Us?</h5><hr class="right">
+</div>
+
+<!-- EXPERIENCE -->
+<div class="experience-section">
+  <div class="experience-box">
+    <div class="experience-card">
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/experience.jpg" alt="">
+          <h6>Experienced Team</h6>
+        </div>
+        <p>Experts with skills and experience<br> to deliver best results.</p>
+      </div>
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/proven.jpg" alt="">
+          <h6>Proven Results</h6>
+        </div>
+        <p>Consistent performance with<br> measurable outcomes.</p>
+      </div>
+      <div class="experience-item">
+        <div class="experience-item-header">
+          <img src="Images/customer.jpg" alt="">
+          <h6>24/7 Support</h6>
+        </div>
+        <p>Reliable support for customers<br>anytime they need it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="testimonials-title">
+    <hr class="left">
+    <h6>Client Testimonials</h6>
+    <hr class="right">
+  </div>
+  <div class="testimonial-box">
+    <div class="testimonial-inner">
+      <img src="Images/Exception.png" alt="">
+      <p>"Exceptional service and results, highly recommend." <br>— JOHN N.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
